@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音乐在线播放器</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 背景层 -->
+    <div class="bg-overlay"></div>
+    <div class="bg-image" id="bgImage"></div>
+
+    <!-- 主容器 -->
+    <div class="main-container">
+        <!-- 左侧 - 专辑封面区 -->
+        <div class="player-left">
+            <div class="disc-container" id="discContainer">
+                <div class="disc" id="disc">
+                    <img src="img/record0.jpg" alt="专辑封面" id="coverImg">
+                </div>
+            </div>
+            <!-- MV按钮 -->
+            <div class="mv-btn" id="mvBtn" title="观看MV">
+                <img src="img/MV.png" alt="MV">
+            </div>
+        </div>
+
+        <!-- 右侧 - 播放控制区 -->
+        <div class="player-right">
+            <!-- 歌曲信息 -->
+            <div class="song-info">
+                <h2 class="song-title" id="songTitle">晴天</h2>
+                <p class="song-artist" id="songArtist">周杰伦</p>
+            </div>
+
+            <!-- 进度条 -->
+            <div class="progress-section">
+                <span class="time current-time" id="currentTime">00:00</span>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                    <div class="progress-thumb" id="progressThumb"></div>
+                </div>
+                <span class="time total-time" id="totalTime">00:00</span>
+            </div>
+
+            <!-- 控制按钮 -->
+            <div class="controls">
+                <button class="ctrl-btn mode-btn" id="modeBtn" title="播放模式">
+                    <img src="img/mode1.png" alt="模式" id="modeIcon">
+                </button>
+                <button class="ctrl-btn" id="prevBtn" title="上一首">
+                    <img src="img/上一首.png" alt="上一首">
+                </button>
+                <button class="ctrl-btn play-btn" id="playBtn" title="播放">
+                    <img src="img/继续播放.png" alt="播放" id="playIcon">
+                </button>
+                <button class="ctrl-btn" id="nextBtn" title="下一首">
+                    <img src="img/下一首.png" alt="下一首">
+                </button>
+                <button class="ctrl-btn" id="listBtn" title="播放列表">
+                    <img src="img/列表.png" alt="列表">
+                </button>
+            </div>
+
+            <!-- 音量控制 -->
+            <div class="volume-section">
+                <button class="ctrl-btn volume-btn" id="muteBtn" title="静音">
+                    <img src="img/音量.png" alt="音量" id="volumeIcon">
+                </button>
+                <div class="volume-bar" id="volumeBar">
+                    <div class="volume-fill" id="volumeFill"></div>
+                    <div class="volume-thumb" id="volumeThumb"></div>
+                </div>
+            </div>
+
+            <!-- 学号姓名 -->
+            <div class="student-info">
+                <span>学号：24215220127</span>
+                <span>姓名：罗栋</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 播放列表面板 -->
+    <div class="playlist-panel" id="playlistPanel">
+        <div class="playlist-header">
+            <h3>播放列表</h3>
+            <span class="playlist-count" id="playlistCount">共4首</span>
+            <button class="playlist-close" id="playlistClose">&times;</button>
+        </div>
+        <ul class="playlist" id="playlist">
+            <!-- 动态生成 -->
+        </ul>
+    </div>
+
+    <!-- MV弹窗 -->
+    <div class="mv-modal" id="mvModal">
+        <div class="mv-overlay"></div>
+        <div class="mv-content">
+            <button class="mv-close" id="mvClose">&times;</button>
+            <video id="mvVideo" controls>
+                <source src="" type="video/mp4">
+                您的浏览器不支持视频播放
+            </video>
+        </div>
+    </div>
+
+    <!-- Toast提示 -->
+    <div class="toast" id="toast"></div>
+
+    <audio id="audio" preload="auto"></audio>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
